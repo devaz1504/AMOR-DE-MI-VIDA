@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>José & Nely ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #240046, #7b2cbf, #c77dff);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.contenedor {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #ffd6ff;
+}
+
+.tarjeta {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 22px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.fotos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.fotos img {
+  width: 100%;
+  max-width: 300px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid white;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#si {
+  background: #ff4d9d;
+  color: white;
+}
+
+#no {
+  background: white;
+  color: #6a1b9a;
+  position: relative;
+}
+
+#mensajeFinal {
+  display: none;
+  font-size: 21px;
+  color: #ffe0f0;
+  margin-top: 25px;
+}
+
+.corazon {
+  position: fixed;
+  bottom: -30px;
+  animation: subir 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>José &amp; Nely ❤️</h1>
+<h2>Una historia que todavía quiero continuar...</h2>
+<div class="tarjeta">
+  <h2>Un recuerdo de nosotros ❤️</h2>
+
+  <div class="fotos">
+    <img src="recuerdo_jose_nely_1.jpg" alt="José y Nely">
+    <img src="recuerdo_jose_nely_2.jpg" alt="Un recuerdo especial">
+  </div>
+</div>
+
+<div class="tarjeta">
+  <h2>Quiero decirte algo...</h2>
+
+  <p>
+    Nely, sé que cometí errores y que muchas veces no hice las cosas
+    como debía. Sé que la regué y no voy a poner excusas por ello.
+  </p>
+
+  <p>
+    Si pudiera regresar el tiempo, cambiaría muchas cosas.
+    Pero como no puedo hacerlo, quiero demostrarte con hechos
+    que estoy arrepentido y que todavía tengo muchas ganas
+    de estar contigo.
+  </p>
+
+  <p>
+    Te amo demasiado. Extraño tus momentos, tus sonrisas y todo
+    aquello que hacía especial estar contigo.
+  </p>
+
+  <p>
+    No quiero prometerte un mundo perfecto, quiero tener la
+    oportunidad de hacer las cosas bien, cuidarte y volver
+    a construir algo bonito contigo.
+  </p>
+
+  <h2>¿Me darías otra oportunidad? 🥺❤️</h2>
+
+  <button id="si" onclick="aceptar()">Sí ❤️</button>
+  <button id="no" onclick="moverNo()">No 💔</button>
+
+  <div id="mensajeFinal">
+    Dijiste que sí, mi amor… y verás que este pequeño sí es el sí
+    que tanto he esperado para poder estar contigo otra vez.
+    <br><br>
+    Te amo. ❤️
+  </div>
+</div>
+</div>
+
+<script>
+function aceptar() {
+  document.getElementById("mensajeFinal").style.display = "block";
+  document.getElementById("si").style.display = "none";
+  document.getElementById("no").style.display = "none";
+}
+
+function moverNo() {
+  const boton = document.getElementById("no");
+
+  boton.style.position = "fixed";
+
+  const maxX = window.innerWidth - boton.offsetWidth - 20;
+  const maxY = window.innerHeight - boton.offsetHeight - 20;
+
+  const x = Math.random() * Math.max(maxX, 0);
+  const y = Math.random() * Math.max(maxY, 0);
+
+  boton.style.left = x + "px";
+  boton.style.top = y + "px";
+}
+
+function crearCorazon() {
+  const corazon = document.createElement("div");
+
+  corazon.className = "corazon";
+  corazon.innerHTML = "❤️";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.fontSize = (15 + Math.random() * 25) + "px";
+  corazon.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(corazon);
+
+  setTimeout(() => {
+    corazon.remove();
+  }, 10000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
